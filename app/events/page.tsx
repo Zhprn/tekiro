@@ -1,8 +1,7 @@
 "use client";
 
-import { Montserrat } from "next/font/google";
+import { League_Spartan, Montserrat } from "next/font/google";
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 
 const montserrat = Montserrat({
@@ -10,225 +9,376 @@ const montserrat = Montserrat({
   subsets: ["latin"],
 });
 
-// FAQ Component
+const leagueSpartan = League_Spartan({
+  subsets: ["latin"],
+});
+
+const PROPOSAL_URL =
+  "https://drive.google.com/file/d/1tj8MHYpSomBInaj2HNGOH03AkeJNTQU5/view?usp=drive_link";
+
+const headingClass = `${montserrat.className} text-2xl md:text-[32px] font-bold uppercase leading-none tracking-[-0.02em]`;
+
+const eventInfo = [
+  {
+    icon: "school",
+    width: 20.5,
+    height: 20.5,
+    text: "Min. 40 Siswa/Sekolah (Kolektif)",
+  },
+  {
+    icon: "location",
+    width: 18.5,
+    height: 22,
+    text: "Online & Offline Jakarta",
+  },
+  { icon: "date", width: 19.5, height: 21.5, text: "25 Mar – 25 Apr 2027" },
+];
+
+const requirements = [
+  {
+    icon: "student",
+    width: 24,
+    height: 24,
+    title: "Peserta Aktif SMK",
+    text: "Siswa aktif SMK Negeri & Swasta lintas tingkatan kelas se-Indonesia.",
+  },
+  {
+    icon: "register",
+    width: 19.5,
+    height: 20,
+    title: "Pendaftaran Kolektif",
+    text: "Didaftarkan melalui Guru Pembimbing resmi sekolah (minimal 40 siswa/sekolah).",
+  },
+  {
+    icon: "tire",
+    width: 20,
+    height: 20,
+    title: "Terbuka Lintas Jurusan",
+    text: "Otomotif, TKR, TBSM, Teknik Mesin, dan Teknik Alat Berat (termasuk siswa PKL/Magang).",
+  },
+  {
+    icon: "selection",
+    width: 21.5,
+    height: 21.5,
+    title: "3 Tahap Seleksi",
+    text: "Penyisihan Daring, Semifinal Praktik, hingga Grand Final di Jakarta.",
+  },
+];
+
+const sponsorRows = [
+  [
+    { src: "atmi", alt: "Politeknik Industri ATMI", width: 222, height: 80 },
+    { src: "bquik", alt: "B-Quik", width: 232, height: 118 },
+    { src: "lsp", alt: "LSP Global Otomotif", width: 236, height: 74 },
+    { src: "knz", alt: "KNZ", width: 199, height: 118 },
+    { src: "planetban", alt: "Planet Ban", width: 197, height: 118 },
+    {
+      src: "polines",
+      alt: "Politeknik Negeri Semarang",
+      width: 146,
+      height: 146,
+    },
+  ],
+  [
+    {
+      src: "its",
+      alt: "Institut Teknologi Sepuluh Nopember",
+      width: 196,
+      height: 128,
+    },
+    { src: "seiken", alt: "Seiken", width: 212, height: 118 },
+    { src: "altama", alt: "Altama Goes to School", width: 233, height: 70 },
+    { src: "rexco", alt: "Rexco", width: 212, height: 90 },
+    { src: "ryu", alt: "RYU", width: 208, height: 76 },
+  ],
+];
+
+const contacts = [
+  { icon: "email", title: "Email:", text: "tekirotools.indonesia@gmail.com" },
+  { icon: "phone", title: "Contact:", text: "0821-1320-5162" },
+  {
+    icon: "instagram",
+    title: "Instagram:",
+    text: "@tekiro_tools",
+    href: "https://www.instagram.com/tekiro_tools/",
+  },
+];
+
+const faqs = [
+  {
+    question: "Kelas berapa yang boleh ikut perlombaan?",
+    answer:
+      "Seluruh siswa aktif Sekolah Menengah Kejuruan (SMK) baik dari sekolah negeri maupun swasta (lintas tingkatan kelas selama masih berstatus sebagai siswa aktif di sekolah tersebut) dengan syarat pendaftaran didaftarkan secara kolektif melalui guru pembimbing yang ditunjuk oleh pihak sekolah (minimal 40 siswa per sekolah untuk babak penyisihan).",
+  },
+  {
+    question: "Materi apa saja yang diuji di perlombaan ini?",
+    answer: "Untuk materi lomba akan diberikan kisi-kisi di setiap tahapannya.",
+  },
+  {
+    question: "Apa boleh siswa yang sedang PKL/Magang mengikuti perlombaan ini?",
+    answer: "Boleh, selama mendapatkan izin resmi dari tempat PKL/Industri.",
+  },
+  {
+    question: "Apakah bisa selain Jurusan Otomotif TKR & TBSM boleh mengikuti?",
+    answer: "Bisa mengikuti selagi masih relevan dengan bidang otomotif.",
+  },
+  {
+    question: "Kapan dan di mana perlombaan akan dilaksanakan?",
+    answer:
+      "Babak penyisihan dilaksanakan di sekolah masing-masing, Semifinal - Final di kantor PT Altama Surya Anugerah di Jakarta Utara.",
+  },
+];
+
+function Icon({
+  name,
+  width,
+  height,
+}: {
+  name: string;
+  width: number;
+  height: number;
+}) {
+  return (
+    <span className="flex size-6 shrink-0 items-center justify-center">
+      <Image
+        src={`/tmc2027/${name}.svg`}
+        alt=""
+        width={width}
+        height={height}
+        style={{ width, height }}
+      />
+    </span>
+  );
+}
+
 function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-  const faqs = [
-    {
-      question: "Kelas Berapa Yang Boleh Ikut Perlombaan?",
-      answer:
-        "Semua tingkat kelas boleh mengikuti selagi status aktif sebagai siswa/siswi.",
-    },
-    {
-      question: "Materi Apa Saja Yang Di Uji Di Perlombaan Ini?",
-      answer:
-        "Untuk materi lomba akan diberikan kisi-kisi di setiap tahapannya.",
-    },
-    {
-      question: "Apa Boleh Siswa Yang Sedang PKL/Magang Mengikuti Perlombaan?",
-      answer: "Boleh, selama mendapatkan izin resmi dari tempat PKL/Industri.",
-    },
-    {
-      question:
-        "Apakah Bisa Selain Jurusan Otomotif TKR & TBSM Boleh Mengikuti?",
-      answer: "Bisa mengikuti selagi masih relevan dengan bidang otomotif.",
-    },
-    {
-      question: "Kapan Dan Di Mana Perlombaan Akan Dilaksanakan?",
-      answer:
-        "Babak penyisihan dilaksanakan di sekolah masing-masing, Semifinal - Final di kantor PT Altama Surya Anugerah di Jakarta Utara.",
-    },
-  ];
-
   return (
-    <div className={`${montserrat.className} container mx-auto px-4 py-16`}>
-      <h2 className="text-3xl font-bold mb-12 text-center uppercase">
-        FREQUENTLY ASKED QUESTIONS
-        <div className="w-32 h-1 bg-[#85E408] mx-auto mt-2"></div>
+    <section className="w-full max-w-[1117px]">
+      <h2
+        className={`${headingClass} mx-auto mb-11 w-fit border-b-2 border-[#85E408] pb-4 text-center`}
+      >
+        Frequently Asked Questions
       </h2>
 
-      <div className="max-w-3xl mx-auto space-y-4">
-        {faqs.map((faq, index) => (
-          <div key={index} className="border-2 border-black">
-            <button
-              onClick={() => setOpenIndex(openIndex === index ? null : index)}
-              className="w-full bg-black text-white px-6 py-4 flex items-center justify-between hover:bg-gray-900 transition-colors"
-            >
-              <span className="font-semibold text-left">{faq.question}</span>
-              <div className="w-8 h-8 bg-[#85E408] flex items-center justify-center shrink-0 ml-4">
-                <span className="text-black text-2xl font-bold">
-                  {openIndex === index ? "−" : "+"}
+      <div className="space-y-3">
+        {faqs.map((faq, index) => {
+          const isOpen = openIndex === index;
+          return (
+            <div key={faq.question} className="bg-[#E0E0E0]">
+              <button
+                onClick={() => setOpenIndex(isOpen ? null : index)}
+                aria-expanded={isOpen}
+                aria-controls={`faq-${index}`}
+                className="flex w-full cursor-pointer items-center justify-between gap-4 bg-[#121212] py-3 pl-4 pr-3 text-left text-white md:pl-7 md:pr-5"
+              >
+                <span className="text-lg font-medium leading-none tracking-[-0.02em] md:text-2xl md:leading-none">
+                  {faq.question}
                 </span>
+                <span className="flex size-11 shrink-0 items-center justify-center bg-[#85E408]">
+                  <Image
+                    src={`/tmc2027/${isOpen ? "minus" : "plus"}.svg`}
+                    alt=""
+                    width={32}
+                    height={32}
+                  />
+                </span>
+              </button>
+              <div
+                id={`faq-${index}`}
+                inert={!isOpen}
+                className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+              >
+                <div className="overflow-hidden">
+                  <p className="px-4 py-4 text-lg font-medium leading-tight tracking-[-0.02em] text-[#4F4F4F] md:pl-8 md:pr-5 md:text-xl md:leading-[0.945]">
+                    {faq.answer}
+                  </p>
+                </div>
               </div>
-            </button>
-            {openIndex === index && (
-              <div className="bg-white px-6 py-4 border-t-2 border-black">
-                <p className="text-gray-700">{faq.answer}</p>
-              </div>
-            )}
-          </div>
-        ))}
+            </div>
+          );
+        })}
       </div>
-    </div>
+    </section>
   );
 }
 
 export default function EventsPage() {
   return (
-    <>
-    <div className="min-h-[500px] w-full bg-black relative overflow-hidden">
-      <iframe
-        className="absolute top-0 left-0 w-full h-full"
-        src="https://www.youtube.com/embed/lie3sWILxhU?autoplay=1&mute=1&controls=0&rel=0&modestbranding=1&loop=1&playlist=lie3sWILxhU,Xus8Y36WClA"
-        title="Tekiro Competition Mechanic 2026 Se-Indonesia"
-        frameBorder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowFullScreen
-      ></iframe>
-    </div>
+    <div className={`${leagueSpartan.className} bg-white text-[#121212]`}>
+      <div className="min-h-[500px] w-full bg-black relative overflow-hidden">
+        <iframe
+          className="absolute top-0 left-0 w-full h-full"
+          src="https://www.youtube.com/embed/lie3sWILxhU?autoplay=1&mute=1&controls=0&rel=0&modestbranding=1&loop=1&playlist=lie3sWILxhU,Xus8Y36WClA"
+          title="Tekiro Competition Mechanic 2026 Se-Indonesia"
+          frameBorder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+        ></iframe>
+      </div>
 
-      <div className="relative">
-        <div
-          className={`${montserrat.className} container mx-auto px-4 pb-16 pt-10 md:pt-18 md:pb-24`}
-        >
-          <div className="max-w-4xl mx-auto text-center">
+      <div className="flex flex-col items-center gap-20 px-4 pb-20 pt-16 md:px-6 lg:gap-[150px] lg:pb-[150px] lg:pt-24">
+        <section className="flex w-full flex-col items-center gap-9 text-center">
+          <div className="w-full max-w-[395px]">
             <Image
-              src="/tmc2026.webp"
-              alt="Events"
-              width={600}
-              height={600}
-              className="mx-auto"
+              src="/tmc2027/logo.webp"
+              alt="Tekiro Mechanic Competition"
+              width={395}
+              height={85}
+              className="h-auto w-full"
             />
-            <h1 className="text-3xl font-bold mb-4">
-              TEKIRO MECHANIC COMPETITION 2026
-            </h1>
-            <p className="font-roboto mb-8">
-              Kompetisi Keahlian Teknik Sepeda Motor untuk
-              <br />
-              Siswa SMK se-Indonesia
-            </p>
-            <a
-              href="https://drive.google.com/file/d/1tj8MHYpSomBInaj2HNGOH03AkeJNTQU5/view?usp=drive_link"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-[#85E408] hover:bg-[#6BC206] text-black font-bold px-8 py-3 inline-flex items-center gap-4 transition-colors"
+            <p
+              className={`${montserrat.className} mt-3 text-lg font-semibold uppercase leading-none tracking-[0.1em] sm:whitespace-nowrap sm:text-[24.867px] sm:leading-none`}
             >
-              Download Panduan
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 18 18"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M7.44141 1.14258L8.30859 0.275391C8.67578 -0.0917969 9.26953 -0.0917969 9.63281 0.275391L17.2266 7.86523C17.5938 8.23242 17.5938 8.82617 17.2266 9.18945L9.63281 16.7832C9.26562 17.1504 8.67188 17.1504 8.30859 16.7832L7.44141 15.916C7.07031 15.5449 7.07812 14.9395 7.45703 14.5762L12.1641 10.0918H0.9375C0.417969 10.0918 0 9.67383 0 9.1543V7.9043C0 7.38477 0.417969 6.9668 0.9375 6.9668H12.1641L7.45703 2.48242C7.07422 2.11914 7.06641 1.51367 7.44141 1.14258Z"
-                  fill="#121212"
-                />
-              </svg>
-            </a>
+              SMK Se - Indonesia 2027
+            </p>
           </div>
 
-          <div
-            className={`${montserrat.className} container mx-auto px-4 py-16`}
-          >
-            <h2 className="text-3xl font-bold mb-12 text-center uppercase border-b-4 border-black pb-2 w-auto mx-auto">
-              DIDUKUNG OLEH
-            </h2>
-
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 max-w-6xl mx-auto items-center">
-              {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
-                <div
-                  key={num}
-                  className="bg-white p-4 flex items-center justify-center"
+          <div className="flex flex-col items-center gap-6">
+            <div>
+              <h1 className={headingClass}>Tekiro Mechanic Competition 2027</h1>
+              <p className="mt-4 leading-[1.1] tracking-[-0.02em]">
+                Kompetisi Keahlian Teknik Sepeda Motor untuk
+                <br />
+                Siswa SMK se-Indonesia
+              </p>
+            </div>
+            <ul
+              className={`${montserrat.className} flex flex-col flex-wrap justify-center gap-4 font-semibold tracking-[-0.04em] md:flex-row md:gap-6`}
+            >
+              {eventInfo.map(({ text, icon, width, height }) => (
+                <li
+                  key={icon}
+                  className="flex items-center justify-center gap-4 border border-[#121212]/24 px-6 py-[15px]"
                 >
-                  <Image
-                    src={`/sponsor${num}.webp`}
-                    alt={`Sponsor ${num}`}
-                    width={150}
-                    height={80}
-                    className="object-contain max-h-20"
-                  />
-                </div>
+                  <Icon name={icon} width={width} height={height} />
+                  {text}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-        </div>
+
+          <a
+            href={PROPOSAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${montserrat.className} inline-flex items-center gap-4 bg-[#85E408] py-3.5 pl-8 pr-6 font-bold tracking-[-0.04em] transition-colors hover:bg-[#6BC206]`}
+          >
+            Download Panduan
+            <Icon name="arrow" width={17.5} height={17} />
+          </a>
+        </section>
+
+        <section className="grid w-full max-w-[1404px] grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-8 xl:grid-cols-4">
+          {requirements.map(({ title, text, icon, width, height }) => (
+            <div key={icon} className="bg-[#F2F2F2] p-6 tracking-[-0.02em]">
+              <div className="flex size-9 items-center justify-center bg-[#85E408]">
+                <Icon name={icon} width={width} height={height} />
+              </div>
+              <h2 className="mt-[22px] text-2xl font-semibold leading-[0.945]">
+                {title}
+              </h2>
+              <p className="mb-2.5 mt-3 text-xl leading-[0.945]">{text}</p>
+            </div>
+          ))}
+        </section>
+
+        <section className="flex w-full max-w-[1452px] flex-col items-start justify-between gap-8 bg-[#85E408] px-6 py-10 lg:min-h-[230px] lg:flex-row lg:items-center lg:px-14">
+          <div className="tracking-[-0.02em] lg:pt-[18px]">
+            <h2 className={headingClass}>
+              Siapkan Tim SMK Terbaik Anda Sekarang
+            </h2>
+            <p className="mt-5 max-w-[513px] leading-[1.1]">
+              Unduh dokumen resmi Proposal & Panduan{" "}
+              <strong className="font-semibold">
+                TEKIRO Mechanic Competition 2027
+              </strong>{" "}
+              yang memuat tata cara pendaftaran kolektif, silabus materi
+              lengkap, dan ketentuan perlombaan.
+            </p>
+          </div>
+          <a
+            href={PROPOSAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${montserrat.className} inline-flex shrink-0 items-center gap-4 bg-[#121212] py-4 pl-6 pr-6 text-sm font-bold uppercase tracking-[-0.04em] text-white transition-colors hover:bg-black sm:pl-8 sm:text-base`}
+          >
+            <Icon name="document" width={19.5} height={21.5} />
+            Download Proposal TMC 2027
+          </a>
+        </section>
+
+        <section className="w-full max-w-[1694px]">
+          <h2
+            className={`${headingClass} mb-10 border-b border-[#121212] pb-5 text-center`}
+          >
+            Didukung Oleh
+          </h2>
+          <div className="flex flex-col gap-5">
+            {sponsorRows.map((row, index) => (
+              <div
+                key={index}
+                className={`flex flex-wrap items-center justify-center gap-x-8 gap-y-5 lg:flex-nowrap ${index === 0 ? "lg:justify-between" : "2xl:gap-x-[72px]"}`}
+              >
+                {row.map(({ src, alt, width, height }) => (
+                  <Image
+                    key={src}
+                    src={`/tmc2027/${src}.webp`}
+                    alt={alt}
+                    width={width}
+                    height={height}
+                    className="h-auto min-w-0 max-w-[40%] lg:max-w-none"
+                  />
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="w-full max-w-[1084px] tracking-[-0.02em]">
+          <div className="mb-11 flex flex-col items-center gap-3 text-center">
+            <h2 className={headingClass}>Kontak Panitia</h2>
+            <p className="max-w-[464px] leading-[1.1]">
+              Untuk pertanyaan lebih lanjut terkait pendaftaran kolektif, teknis
+              lomba, maupun kemitraan:
+            </p>
+            <div className="h-0.5 w-[292px] max-w-full bg-[#85E408]" />
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-8">
+            {contacts.map(({ icon, title, text, href }) => (
+              <div key={icon} className="border border-[#EBEBEB] p-[23px]">
+                <Image
+                  src={`/tmc2027/${icon}.svg`}
+                  alt=""
+                  width={36}
+                  height={36}
+                />
+                <h3 className="mt-[22px] text-2xl font-semibold leading-[0.945]">
+                  {title}
+                </h3>
+                <p className="mt-3 break-words text-xl leading-[0.945]">
+                  {text}
+                </p>
+                {href && (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${montserrat.className} mt-[22px] flex items-center justify-center gap-4 bg-[#121212] py-3 pl-8 pr-6 font-medium tracking-[-0.04em] text-white transition-colors hover:bg-black`}
+                  >
+                    Kunjungi Instagram
+                    <Icon name="external" width={24} height={24} />
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <FAQSection />
       </div>
-
-      {/* Kontak Panitia */}
-      <div className={`${montserrat.className} container mx-auto px-4 py-16`}>
-        <h2 className="text-3xl font-bold mb-12 text-center uppercase border-b-4 border-black pb-2 w-auto mx-auto">
-          KONTAK PANITIA
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto items-center">
-          {/* Email */}
-          <div className="bg-gray-100 p-6 text-center">
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <svg
-                width="20"
-                height="16"
-                viewBox="0 0 20 16"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M20 0H0V16H20V0ZM18 4L10 9L2 4V2L10 7L18 2V4Z"
-                  fill="#85E408"
-                />
-              </svg>
-
-              <span className="font-bold">Email resmi panitia:</span>
-            </div>
-            <p className="text-sm">tekirotools.indonesia@gmail.com</p>
-          </div>
-
-          {/* Contact Person */}
-          <div className="bg-gray-100 p-6 text-center">
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 22 22"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M5.9415 15.762C9.3285 19.1485 13.4535 21.762 16.8165 21.762C18.3285 21.762 19.6525 21.2345 20.719 20.0625C21.34 19.371 21.727 18.5625 21.727 17.766C21.727 17.18 21.504 16.6175 20.942 16.219L17.3555 13.664C16.805 13.289 16.348 13.1015 15.926 13.1015C15.387 13.1015 14.918 13.4065 14.379 13.9335L13.547 14.754C13.4888 14.813 13.4195 14.8599 13.3432 14.8921C13.2668 14.9243 13.1849 14.941 13.102 14.9415C12.9145 14.9415 12.75 14.8715 12.6215 14.8125C11.9065 14.426 10.6645 13.3595 9.504 12.211C8.3555 11.0625 7.289 9.8205 6.914 9.094C6.83323 8.95062 6.78909 8.78953 6.7855 8.625C6.7855 8.473 6.832 8.32 6.961 8.1915L7.781 7.3365C8.309 6.797 8.6135 6.328 8.6135 5.789C8.6135 5.3675 8.426 4.9105 8.0395 4.3595L5.5195 0.8085C5.1095 0.246 4.5355 0 3.9025 0C3.129 0 2.3205 0.3515 1.641 1.02C0.504 2.11 0 3.457 0 4.945C0 8.3085 2.5665 12.387 5.9415 15.762Z"
-                  fill="#85E408"
-                />
-              </svg>
-              <span className="font-bold">Contact person Tekiro:</span>
-            </div>
-            <p className="text-sm">+62 821 1320 5162</p>
-          </div>
-
-          {/* Instagram */}
-          <div className="bg-gray-100 p-6 text-center">
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M11.0286 0C12.1536 0.003 12.7246 0.009 13.2176 0.023L13.4116 0.03C13.6356 0.038 13.8566 0.0479999 14.1236 0.0599999C15.1876 0.11 15.9136 0.278 16.5506 0.525C17.2106 0.779 17.7666 1.123 18.3226 1.678C18.8313 2.17773 19.2248 2.78247 19.4756 3.45C19.7226 4.087 19.8906 4.813 19.9406 5.878C19.9526 6.144 19.9626 6.365 19.9706 6.59L19.9766 6.784C19.9916 7.276 19.9976 7.847 19.9996 8.972L20.0006 9.718V11.028C20.003 11.7574 19.9953 12.4868 19.9776 13.216L19.9716 13.41C19.9636 13.635 19.9536 13.856 19.9416 14.122C19.8916 15.187 19.7216 15.912 19.4756 16.55C19.2248 17.2175 18.8313 17.8223 18.3226 18.322C17.8228 18.8307 17.2181 19.2242 16.5506 19.475C15.9136 19.722 15.1876 19.89 14.1236 19.94L13.4116 19.97L13.2176 19.976C12.7246 19.99 12.1536 19.997 11.0286 19.999L10.2826 20H8.97357C8.24383 20.0026 7.51409 19.9949 6.78457 19.977L6.59057 19.971C6.35318 19.962 6.11584 19.9517 5.87857 19.94C4.81457 19.89 4.08857 19.722 3.45057 19.475C2.7834 19.2241 2.17901 18.8306 1.67957 18.322C1.17051 17.8224 0.776678 17.2176 0.525569 16.55C0.278569 15.913 0.110569 15.187 0.0605687 14.122L0.0305688 13.41L0.0255689 13.216C0.00713493 12.4868 -0.00119929 11.7574 0.000568797 11.028V8.972C-0.0021991 8.2426 0.00513501 7.5132 0.0225689 6.784L0.0295688 6.59C0.0375688 6.365 0.0475688 6.144 0.0595688 5.878C0.109569 4.813 0.277569 4.088 0.524569 3.45C0.776263 2.7822 1.17079 2.17744 1.68057 1.678C2.17972 1.16955 2.78376 0.776074 3.45057 0.525C4.08857 0.278 4.81357 0.11 5.87857 0.0599999C6.14457 0.0479999 6.36657 0.038 6.59057 0.03L6.78457 0.0239999C7.51376 0.00623271 8.24316 -0.0014347 8.97257 0.000999928L11.0286 0ZM10.0006 5C8.67449 5 7.40272 5.52678 6.46503 6.46447C5.52735 7.40215 5.00057 8.67392 5.00057 10C5.00057 11.3261 5.52735 12.5979 6.46503 13.5355C7.40272 14.4732 8.67449 15 10.0006 15C11.3267 15 12.5984 14.4732 13.5361 13.5355C14.4738 12.5979 15.0006 11.3261 15.0006 10C15.0006 8.67392 14.4738 7.40215 13.5361 6.46447C12.5984 5.52678 11.3267 5 10.0006 5ZM10.0006 7C10.3945 6.99993 10.7847 7.07747 11.1487 7.22817C11.5127 7.37887 11.8434 7.5998 12.122 7.87833C12.4007 8.15686 12.6217 8.48754 12.7725 8.85149C12.9233 9.21544 13.001 9.60553 13.0011 9.9995C13.0011 10.3935 12.9236 10.7836 12.7729 11.1476C12.6222 11.5116 12.4013 11.8423 12.1227 12.121C11.8442 12.3996 11.5135 12.6206 11.1496 12.7714C10.7856 12.9223 10.3955 12.9999 10.0016 13C9.20592 13 8.44286 12.6839 7.88025 12.1213C7.31764 11.5587 7.00157 10.7956 7.00157 10C7.00157 9.20435 7.31764 8.44129 7.88025 7.87868C8.44286 7.31607 9.20592 7 10.0016 7M15.2516 3.5C14.92 3.5 14.6021 3.6317 14.3677 3.86612C14.1333 4.10054 14.0016 4.41848 14.0016 4.75C14.0016 5.08152 14.1333 5.39946 14.3677 5.63388C14.6021 5.8683 14.92 6 15.2516 6C15.5831 6 15.901 5.8683 16.1355 5.63388C16.3699 5.39946 16.5016 5.08152 16.5016 4.75C16.5016 4.41848 16.3699 4.10054 16.1355 3.86612C15.901 3.6317 15.5831 3.5 15.2516 3.5Z"
-                  fill="#85E408"
-                />
-              </svg>
-              <span className="font-bold">Instagram:</span>
-            </div>
-            <p className="text-sm">@tekiro_tools</p>
-          </div>
-        </div>
-      </div>
-
-      {/* FAQ Section */}
-      <FAQSection />
-    </>
+    </div>
   );
 }

@@ -126,7 +126,7 @@ export default function Navbar() {
                 href="/events"
                 className="bg-[#85E408] text-black px-2 py-2 font-bold text-sm uppercase transition-all hover:bg-[#72c207] active:scale-95 whitespace-nowrap"
               >
-                TMC 2026
+                TMC 2027
               </Link>
             </div>
           </div>
